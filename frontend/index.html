@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vitals – Expense Tracker</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart  -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Your custom styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="bg-[#f9fafb] flex min-h-screen">
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r fixed inset-y-0 flex flex-col">
+      <div class="p-6 text-2xl font-bold text-[#31c48d]">Vitals</div>
+
+      <nav class="flex-grow px-2">
+        <div
+          id="nav-dashboard"
+          onclick="switchView('dashboard')"
+          class="nav-link active"
+        >
+          <i class="fa-solid fa-chart-line mr-2"></i>
+          Dashboard
+        </div>
+
+        <div
+          id="nav-transactions"
+          onclick="switchView('transactions')"
+          class="nav-link"
+        >
+          <i class="fa-solid fa-receipt mr-2"></i>
+          Transactions
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="ml-64 flex-1 p-8">
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard">
+        <h1 class="text-2xl font-bold mb-6">Overview</h1>
+
+        <!-- STATS -->
+        <div class="grid grid-cols-3 gap-6 mb-8">
+          <div class="stat-card">
+            <div class="text-sm text-gray-500">Total Balance</div>
+            <div id="val-balance" class="text-2xl font-bold mt-1">₹0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="text-sm text-gray-500">Today’s Spend</div>
+            <div id="val-daily" class="text-2xl font-bold mt-1">₹0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="text-sm text-gray-500">Health</div>
+            <div id="val-health" class="text-2xl font-bold mt-1">🟢</div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-sm mt-10">
+            <h2 class="font-bold mb-4">Monthly Expenses</h2>
+            <canvas id="monthlyChart" height="120"></canvas>
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+          <button class="btn-primary" onclick="openModal()">
+            + Add Expense
+          </button>
+          <button class="btn-primary bg-green-500" onclick="openIncomeModal()">
+            + Add Income
+          </button>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS VIEW -->
+      <section id="view-transactions" class="hidden-view">
+        <h1 class="text-2xl font-bold mb-6">Recent Transactions</h1>
+
+        <div
+          id="transaction-log"
+          class="bg-white p-4 rounded-xl shadow-sm space-y-2"
+        >
+          No transactions yet.
+        </div>
+      </section>
+    </main>
+
+    <!-- ADD EXPENSE MODAL -->
+    <div
+      id="expense-modal"
+      class="hidden fixed inset-0 bg-black/50 flex items-center justify-center"
+    >
+      <div class="bg-white p-8 rounded-2xl w-96">
+        <h2 class="text-xl font-bold mb-4">Add Expense</h2>
+
+        <input
+          type="number"
+          id="input-amt"
+          placeholder="Amount"
+          class="w-full border p-2 mb-4 rounded"
+        />
+
+        <select id="input-cat" class="w-full border p-2 mb-6 rounded">
+          <!-- categories injected dynamically -->
+        </select>
+
+        <div class="flex justify-end gap-3">
+          <button onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" onclick="saveExpense()">Save</button>
+        </div>
+      </div>
+    </div>
+    <!-- ADD INCOME MODAL -->
+    <div
+      id="income-modal"
+      class="hidden fixed inset-0 bg-black/50 flex items-center justify-center"
+    >
+      <div class="bg-white p-8 rounded-2xl w-96">
+        <h2 class="text-xl font-bold mb-4">Add Income</h2>
+
+        <input
+          type="number"
+          id="income-amt"
+          placeholder="Amount"
+          class="w-full border p-2 mb-4 rounded"
+        />
+
+        <input
+          type="text"
+          id="income-cat"
+          placeholder="Source (e.g. Salary)"
+          class="w-full border p-2 mb-6 rounded"
+        />
+
+        <div class="flex justify-end gap-3">
+          <button onclick="closeIncomeModal()">Cancel</button>
+          <button class="btn-primary" onclick="saveIncome()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="work.js"></script>
+  </body>
+</html>
